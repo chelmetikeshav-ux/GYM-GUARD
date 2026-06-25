@@ -12,8 +12,10 @@ from ultralytics import YOLO
 # --- 1. PAGE SETUP ---
 st.set_page_config(page_title="GymGuard AI", layout="wide")
 
-if not os.path.exists("evidence"):
-    os.makedirs("evidence")
+# Create evidence folder safely using relative paths
+from pathlib import Path
+evidence_dir = Path("evidence")
+evidence_dir.mkdir(parents=True, exist_ok=True)
 
 # --- 2. SIDEBAR CONTROLS ---
 st.sidebar.header("⚙️ Surveillance Settings")
